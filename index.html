@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aufnahmeantrag – SV „Fortschritt“ Oschatz</title>
+<title>SV „Fortschritt“ Oschatz – Anmeldung</title>
 <style>
 :root{--bg:#e9ecef;--bar:#1f2a37;--barfg:#fff;--accent:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181c;--bar:#0b0d10;--accent:#6b9bff}}
@@ -21,7 +21,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .head p{font-family:Arial,Helvetica,sans-serif;font-style:italic;font-size:12.5px;margin:0 0 4px}
 .head .note{font-family:"Times New Roman",serif;font-style:normal;font-size:14.5px}
 .crest{flex:none;width:80px;height:auto;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.hint{background:#fff3c4;color:#3b2f00;padding:10px 16px;font:14px/1.4 Arial,Helvetica,sans-serif}
+.hint{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;max-width:520px;margin:0 auto;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.35);background:#fff3c4;color:#3b2f00;padding:12px 16px;font:14px/1.4 Arial,Helvetica,sans-serif;cursor:pointer}
 .hint[hidden]{display:none}
 h2{font-size:17px;margin:18px 0 10px;color:#4a5568}
 .row{display:flex;gap:14px;align-items:flex-end;margin:10px 0}
@@ -59,11 +59,86 @@ body::before,.bar,.clr,.hint{display:none!important}
 input:focus,select:focus{background:transparent}
 .row{flex-wrap:nowrap}.f{flex:1}.foot{grid-template-columns:1fr 1.2fr 1.2fr}.sigrow{flex-direction:row}
 }
+
+:root{--fg:#111;--card:#fff;--line:#c9ced6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#f1f3f5;--card:#222831;--line:#3a424d}}
+:root[data-theme="dark"]{--fg:#f1f3f5;--card:#222831;--line:#3a424d}
+.view[hidden]{display:none}
+.back{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.home{max-width:760px;margin:0 auto;padding:28px 18px 40px;color:var(--fg);font-family:Arial,Helvetica,sans-serif;text-align:center}
+.home img{width:96px;height:auto;display:block;margin:0 auto 14px}
+.home h1{font-family:Impact,"Arial Black",Arial,sans-serif;font-style:italic;font-size:30px;margin:0 0 6px}
+.home .sub{font-style:italic;font-size:13px;margin:0 0 22px;opacity:.85}
+.home h2{font-size:20px;color:var(--fg);margin:8px 0 16px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{display:block;text-align:left;text-decoration:none;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:20px 18px}
+.card:hover,.card:focus-visible{border-color:var(--accent);outline:0}
+.card b{display:block;font-size:19px;margin-bottom:8px}
+.card span{display:block;font-size:15px;line-height:1.45}
+.card em{display:inline-block;margin-top:14px;font-style:normal;font-weight:700;background:var(--accent);color:#fff;border-radius:6px;padding:8px 14px;font-size:14px}
+.home .contact{margin-top:28px;font-size:13px;opacity:.85;line-height:1.6}
+.ta{min-height:54px;resize:none;border:1px solid #222;border-radius:3px;padding:6px;width:100%;font:14px Arial,sans-serif;background:transparent;color:#111}
+@media (max-width:720px){.cards{grid-template-columns:1fr}.home h1{font-size:24px}}
+@media print{.home{display:none}}
+
+.ampel{display:flex;gap:18px;align-items:center;margin:14px 0 4px}
+.ampel button{width:58px;height:58px;border-radius:50%;border:3px solid #666;background:#fff;color:#333;font:bold 28px Arial,Helvetica,sans-serif;cursor:pointer;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:background .15s,box-shadow .15s}
+.ampel button:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
+.ampel button[data-n="1"].on{background:#2fb344;border-color:#1c7a2d;color:#fff;box-shadow:0 0 14px #2fb344}
+.ampel button[data-n="2"].on{background:#f5c518;border-color:#b08d00;color:#222;box-shadow:0 0 14px #f5c518}
+.ampel button[data-n="3"].on{background:#e03131;border-color:#a61e1e;color:#fff;box-shadow:0 0 14px #e03131}
+.bar button.wa{background:#128c4a}
+.igwrap{margin:26px 0 0}
+.ig{display:inline-block;background:linear-gradient(45deg,#833ab4,#c13584);color:#fff;text-decoration:none;font-weight:700;font-size:16px;border-radius:8px;padding:12px 22px}
+.ig:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+@media print{.ampel button{box-shadow:none}}
+
+.cb.chk .bx::after{content:"✕"}
+.pdfmode .page{box-shadow:none}
+.fees{max-width:210mm;margin:16px auto 0;background:var(--card);color:var(--fg);border:2px solid var(--line);border-radius:10px;padding:14px 18px;font-family:Arial,Helvetica,sans-serif}
+.fees h2{font-size:17px;margin:0 0 8px;color:var(--fg)}
+.fees dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;font-size:15px}
+.fees dt{margin:0}.fees dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+.sendbox{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.sendbox[hidden]{display:none}
+.sbcard{background:var(--card);color:var(--fg);max-width:420px;width:100%;border-radius:12px;padding:20px;font:15px/1.45 Arial,Helvetica,sans-serif}
+.sbcard h3{margin:0 0 8px;font-size:18px}
+.sbcard p{margin:0 0 6px}
+.sbcard button{display:block;width:100%;margin:10px 0 0;font:inherit;font-weight:700;border-radius:8px;border:2px solid var(--line);background:transparent;color:var(--fg);padding:12px;cursor:pointer}
+.sbcard button.pri{background:#128c4a;border-color:#128c4a;color:#fff}
+.sbcard button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+@media print{.sendbox,.fees{display:none!important}}
+
+.fab{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:35;max-width:calc(100% - 24px);background:#128c4a;color:#fff;border:0;border-radius:999px;padding:14px 22px;font:700 16px/1.2 Arial,Helvetica,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4);cursor:pointer;animation:fabpop .35s ease-out}
+.fab[hidden]{display:none}
+.fab:focus-visible{outline:3px solid #fbbf24;outline-offset:3px}
+@keyframes fabpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.fab{animation:none}}
+@media print{.fab{display:none!important}}
 </style>
 </head>
 <body>
-<div class="bar"><span>Formular ausfüllen, unterschreiben (mit Finger oder Maus) und danach drucken.</span><button type="button" id="pb">Drucken / Als PDF speichern</button></div>
+<main id="v-home" class="view home">
+  <img data-logo src="" alt="Wappen SV Fortschritt Oschatz">
+  <h1>SV „Fortschritt“ Oschatz /Sachsen e.V.</h1>
+  <p class="sub">Behindertensport · Boxen · Einrad-Sport · Seniorensport · Kegeln · Leichtathletik/Allg. Sportgruppe · Schach · Wandern</p>
+  <h2>Was möchtest du tun?</h2>
+  <div class="cards">
+    <a class="card" href="#probetraining"><b>Zum Probetraining anmelden</b><span>Du möchtest erst einmal ausprobieren? Gib deine Daten für das Probetraining an. Insgesamt sind 3 Probetrainings möglich, bevor du dich für das Boxtraining entscheidest.</span><em>Probetraining anmelden</em></a>
+    <a class="card" href="#aufnahmeantrag"><b>Mitglied werden</b><span>Du hast dich entschieden? Fülle den Aufnahmeantrag aus, unterschreibe direkt am Bildschirm und drucke ihn aus oder speichere ihn als PDF.</span><em>Zum Aufnahmeantrag</em></a>
+  </div>
+  <p class="igwrap"><a class="ig" href="https://www.instagram.com/boxen.oschatz?fqnt=MWNkcTMzOG5jc3N5NA==" target="_blank" rel="noopener noreferrer">Folge uns auf Instagram</a></p>
+  <p class="contact">Fragen? Tel. 03435/92 95 65 · vorstand@fortschritt-oschatz.org</p>
+</main>
+<div id="v-antrag" class="view" hidden>
+<div class="bar"><a class="back" href="#">← Startseite</a><span>Formular ausfüllen, unterschreiben (mit Finger oder Maus) und danach drucken.</span><button type="button" id="pb">Drucken / Als PDF speichern</button><button type="button" class="wa" data-wa="v-antrag" data-title="Aufnahmeantrag SV Fortschritt Oschatz" data-bank="1" data-nm="name" data-file="Aufnahmeantrag_SV_Fortschritt">PDF per WhatsApp senden</button></div>
 <div class="hint" id="hint" hidden>Öffnet sich kein Druckdialog? Öffne die Seite direkt im Browser (nicht eingebettet in eine andere Seite) und drücke Strg+P (Mac: Cmd+P) oder wähle im Browser-Menü „Drucken“ und dann „Als PDF speichern“.</div>
+<div class="fees"><h2>Mitgliedsbeiträge</h2><dl>
+<dt>Kinder bis 14 Jahre</dt><dd>72,00 € / Jahr</dd>
+<dt>Kinder bis 18 Jahre</dt><dd>84,00 € / Jahr</dd>
+<dt>Erwachsene</dt><dd>120,00 € / Jahr</dd>
+<dt>Rentner</dt><dd>108,00 € / Jahr</dd>
+</dl></div>
 
 <!-- Seite 1 -->
 <section class="page">
@@ -86,7 +161,7 @@ input:focus,select:focus{background:transparent}
     <div class="f" style="flex:2"><input type="text" id="name" autocomplete="family-name"><label for="name">Name</label></div>
     <div class="f" style="flex:2"><input type="text" id="vorname" autocomplete="given-name"><label for="vorname">Vorname</label></div>
     <div class="f wide" style="flex:2.2">
-      <div style="display:flex;gap:6px"><input type="date" id="gebdat" autocomplete="bday"><select id="geschl" aria-label="Geschlecht"><option value=""></option><option>m</option><option>w</option><option>d</option></select></div>
+      <div style="display:flex;gap:6px"><input type="date" id="gebdat" autocomplete="bday" aria-label="Geburtsdatum"><select id="geschl" aria-label="Geschlecht"><option value=""></option><option>m</option><option>w</option><option>d</option></select></div>
       <label for="gebdat">Geburtsdatum / Geschlecht(m/w/d)</label></div>
   </div>
   <div class="row">
@@ -102,7 +177,7 @@ input:focus,select:focus{background:transparent}
   </div>
   <div class="row" style="margin-top:20px;align-items:flex-start">
     <div style="flex:0 0 150px;text-align:center;font-size:14.5px"><b>Freiwillige Angabe bei Kindern:</b><br>Beruf / Tätigkeit der Eltern</div>
-    <div class="f" style="align-self:flex-end"><input type="text" aria-label="Beruf / Tätigkeit der Eltern"></div>
+    <div class="f" style="align-self:flex-end"><input type="text" id="beruf_eltern" aria-label="Beruf / Tätigkeit der Eltern"></div>
   </div>
 
   <p class="small" style="margin-top:20px"><b>Anerkennung der Regularien des Vereins:</b><br>Mit der Aufnahme in den Verein erhalte ich Kenntnis und erkenne ausdrücklich:</p>
@@ -149,12 +224,12 @@ input:focus,select:focus{background:transparent}
 
   <div class="lastrow" style="margin-top:18px">
     <span class="small"><u>Alleiniges Erziehungsrecht bitte<br>ankreuzen</u></span>
-    <label class="cb"><input type="checkbox" aria-label="Alleiniges Erziehungsrecht"><span class="bx"></span></label>
+    <label class="cb"><input type="checkbox" id="alleinig" aria-label="Alleiniges Erziehungsrecht"><span class="bx"></span></label>
   </div>
 
   <div class="lastrow">
     <b class="small">Lastschrifteinzugsverfahren</b>
-    <label class="cb"><input type="checkbox" aria-label="Lastschrifteinzugsverfahren"><span class="bx"></span></label>
+    <label class="cb"><input type="checkbox" id="lastschr" aria-label="Lastschrifteinzugsverfahren"><span class="bx"></span></label>
     <b class="small" style="margin-left:auto">halbjährl.</b>
     <label class="cb"><input type="checkbox" id="halb" aria-label="halbjährlich"><span class="bx"></span></label>
     <b class="small">jährlich</b>
@@ -165,7 +240,7 @@ input:focus,select:focus{background:transparent}
   <div class="inl small" style="margin-top:14px;flex-wrap:nowrap"><span>IBAN:</span><input type="text" id="iban" class="iban" maxlength="42" style="flex:1;width:auto" aria-label="IBAN" autocomplete="off"></div>
   <div class="inl small" style="margin-top:12px;flex-wrap:nowrap"><span>Bank:</span><input type="text" id="bank" style="flex:0 1 60%;width:auto" aria-label="Bank"></div>
 
-  <div class="full" style="margin-top:24px"><input type="text" aria-label="Name, Vorname des Kontoinhabers"></div>
+  <div class="full" style="margin-top:24px"><input type="text" id="kontoinhaber" aria-label="Name, Vorname des Kontoinhabers"></div>
   <p class="small" style="margin-top:4px">Name, Vorname des Kontoinhabers (ggf. Anschrift, wenn abweichend von den obigen Angaben.)</p>
 
   <div class="sigrow">
@@ -180,9 +255,50 @@ input:focus,select:focus{background:transparent}
   </div>
 </section>
 
+</div>
+<div id="v-probe" class="view" hidden>
+<div class="bar"><a class="back" href="#">← Startseite</a><span>Formular ausfüllen und danach drucken.</span><button type="button" onclick="try{window.print()}catch(e){}document.getElementById('hint2').hidden=false">Drucken / Als PDF speichern</button><button type="button" class="wa" data-wa="v-probe" data-title="Anmeldung Probetraining SV Fortschritt Oschatz (Boxen)" data-nm="p_name" data-file="Probetraining_Anmeldung_SV_Fortschritt">PDF per WhatsApp senden</button></div>
+<div class="hint" id="hint2" hidden>Öffnet sich kein Druckdialog? Öffne die Seite direkt im Browser (nicht eingebettet in eine andere Seite) und drücke Strg+P (Mac: Cmd+P) oder wähle im Browser-Menü „Drucken“ und dann „Als PDF speichern“.</div>
+<section class="page">
+  <div class="head">
+    <div>
+      <h1>SV „Fortschritt“ Oschatz /Sachsen e.V.</h1>
+      <p>Behindertensport* Boxen *Einrad-Sport *Seniorensport *Kegeln *<br>Leichtathletik/Allg. Sportgruppe * Schach *Wandern *(m/w/d)</p>
+    </div>
+    <img class="crest" data-logo src="" alt="">
+  </div>
+  <h2>Anmeldung zum Probetraining (Boxen)</h2>
+  <p class="small">Insgesamt sind 3 Probetrainings möglich, bevor du dich für das Boxtraining entscheidest. Bitte in <b>DRUCKSCHRIFT</b> ausfüllen.</p>
+  <p class="small" style="margin:16px 0 0"><b>Welches Probetraining ist es?</b> Tippe auf die Zahl (1 grün, 2 gelb, 3 rot).</p>
+  <div class="ampel" role="group" aria-label="Probetraining Nummer"><button type="button" data-n="1" aria-pressed="false" aria-label="Probetraining 1">1</button><button type="button" data-n="2" aria-pressed="false" aria-label="Probetraining 2">2</button><button type="button" data-n="3" aria-pressed="false" aria-label="Probetraining 3">3</button></div>
+  <div class="inl small" style="margin-top:14px">Gewünschter Termin für das erste Probetraining: <input type="date" id="p_termin" style="width:150px"></div>
+  <div class="row" style="margin-top:22px">
+    <div class="f" style="flex:2"><input type="text" id="p_name" autocomplete="family-name"><label for="p_name">Name</label></div>
+    <div class="f" style="flex:2"><input type="text" id="p_vorname" autocomplete="given-name"><label for="p_vorname">Vorname</label></div>
+    <div class="f wide" style="flex:2.2"><div style="display:flex;gap:6px"><input type="date" id="p_gebdat" aria-label="Geburtsdatum"><select id="p_geschl" aria-label="Geschlecht"><option value=""></option><option>m</option><option>w</option><option>d</option></select></div><label for="p_gebdat">Geburtsdatum / Geschlecht(m/w/d)</label></div>
+  </div>
+  <div class="row"><div class="f" style="flex:1.4"><input type="text" id="p_plz"><label for="p_plz">PLZ, Ort</label></div><div class="f" style="flex:1.8"><input type="text" id="p_str"><label for="p_str">Straße, Hausnummer</label></div></div>
+  <div class="row"><div class="f" style="flex:1.2"><input type="text" id="p_tel"><label for="p_tel">Telefon</label></div><div class="f" style="flex:1.8"><input type="text" id="p_mail"><label for="p_mail">E-Mail</label></div></div>
+  <div class="row" style="margin-top:22px"><div class="f"><input type="text" id="p_erf"><label for="p_erf">Bisherige Erfahrung (Boxen / Kampfsport / Sport allgemein)</label></div></div>
+  <div class="row"><div class="f"><input type="text" id="p_gesund"><label for="p_gesund">Gesundheitliche Hinweise für das Training (freiwillige Angabe)</label></div></div>
+  <div class="row"><div class="f"><input type="text" id="p_bem"><label for="p_bem">Bemerkungen</label></div></div>
+  <p class="small" style="margin-top:24px"><b>Nur bei Kindern und Jugendlichen unter 18 Jahre:</b> Mit der Teilnahme am Probetraining bin ich einverstanden.</p>
+  <div class="row" style="margin-top:6px"><div class="f"><input type="text" id="p_eltern"><label for="p_eltern">Name, Vorname des Erziehungsberechtigten</label></div></div>
+  <div class="sigrow">
+    <div style="flex:1"><div class="full"><input type="text" id="p_ort" aria-label="Ort, Datum"></div><div class="lab" style="text-align:left">Ort, Datum</div></div>
+    <div style="flex:1.4"><div class="sig" data-sig="Unterschrift Probetraining"></div><div class="lab" style="text-align:left">Unterschrift (bei unter 18 Jahren: Erziehungsberechtigte/r)</div></div>
+  </div>
+  <div class="foot">
+    <div><b>Vorsitzender</b><br><b>Bernd Schmidt</b><br><br>00 6139</div>
+    <div>Naundorfer Str10 A<br>04758 Oschatz<br>Tel. 03435/92 95 65<br><br>vorstand@fortschritt-oschatz.org<br>www.fortschritt-oschatz.org<br>Steuernummer:239/141/03037</div>
+    <div>Bankverbindung:<br>Sparkasse Leipzig<br>IBAN: DE 35: 8605 5592 2200<br><br>SWIFT: WELADE8LXXX</div>
+  </div>
+</section>
+</div>
 <script>
 (function(){
   // halbjährlich / jährlich schließen sich aus
+  var lg=document.querySelector('img.crest:not([data-logo])').src;document.querySelectorAll('img[data-logo]').forEach(function(i){i.src=lg});
   var pb=document.getElementById('pb'),hint=document.getElementById('hint');
   pb.addEventListener('click',function(){try{window.focus();window.print()}catch(e){}hint.hidden=false});
   var h=document.getElementById('halb'),j=document.getElementById('jahr');
@@ -220,8 +336,8 @@ input:focus,select:focus{background:transparent}
     function pt(e){var r=c.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
     c.addEventListener('pointerdown',function(e){e.preventDefault();c.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);draw()});
     c.addEventListener('pointermove',function(e){if(!cur)return;cur.push(pt(e));draw()});
-    ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){cur=null})});
-    b.addEventListener('click',function(){strokes=[];draw()});
+    ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){if(cur){box.dataset.signed='1';window.dispatchEvent(new Event('sigchange'))}cur=null})});
+    b.addEventListener('click',function(){strokes=[];draw();delete box.dataset.signed;window.dispatchEvent(new Event('sigchange'))});
     pads.push(size);size();
   });
   function all(){pads.forEach(function(f){f()})}
@@ -229,6 +345,287 @@ input:focus,select:focus{background:transparent}
   window.addEventListener('beforeprint',all);
   window.addEventListener('afterprint',all);
   if(window.matchMedia){var m=window.matchMedia('print');if(m.addEventListener)m.addEventListener('change',all)}
+})();
+
+(function(){
+  document.querySelectorAll('.ampel button').forEach(function(b){
+    b.addEventListener('click',function(){var on=b.classList.toggle('on');b.setAttribute('aria-pressed',on?'true':'false')});
+  });
+  function fmt(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?m[3]+'.'+m[2]+'.'+m[1]:v}
+  function build_text(view,title,bank){
+    var root=document.getElementById(view),L=[title,''];
+    var amp=[].map.call(root.querySelectorAll('.ampel button.on'),function(b){return b.dataset.n});
+    if(amp.length)L.push('Probetraining Nr.: '+amp.join(', '));
+    root.querySelectorAll('input,select').forEach(function(e){
+      var lab=e.getAttribute('aria-label');
+      if(!lab&&e.id){var l=root.querySelector('label[for="'+e.id+'"]');if(l)lab=l.textContent}
+      if(!lab||/^(IBAN|Bank)$/.test(lab))return;
+      if(e.type==='checkbox'){if(e.checked)L.push('✔ '+lab);return}
+      var v=(e.value||'').trim();
+      if(v)L.push(lab+': '+fmt(v));
+    });
+    L.push('');
+    L.push(bank?'Hinweis: Unterschriften und Bankdaten (IBAN, Bank) sind in dieser Nachricht nicht enthalten.':'Hinweis: Die Unterschrift ist in dieser Nachricht nicht enthalten.');
+    return L.join('\n');
+  }
+  var TRAINER='491738885894';
+  var box=document.createElement('div');
+  box.className='sendbox';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  box.innerHTML='<div class="sbcard"><h3></h3><p></p><div class="sbb"></div></div>';
+  document.body.appendChild(box);
+  function mk(l,c,f){var x=document.createElement('button');x.type='button';x.textContent=l;if(c)x.className=c;x.addEventListener('click',f);return x}
+  function show(t,m,btns){
+    box.hidden=false;
+    box.querySelector('h3').textContent=t;box.querySelector('p').textContent=m;
+    var h=box.querySelector('.sbb');h.innerHTML='';btns.forEach(function(x){h.appendChild(x)});
+  }
+  function closeBox(){box.hidden=true}
+  document.querySelectorAll('.hint').forEach(function(h){
+    new MutationObserver(function(){if(!h.hidden)setTimeout(function(){h.hidden=true},15000)}).observe(h,{attributes:true,attributeFilter:['hidden']});
+    h.addEventListener('click',function(){h.hidden=true});
+  });
+  var OPS={"antrag":[[["t",40,800,"Helvetica-BoldOblique",20,"SV „Fortschritt“ Oschatz /Sachsen e.V."],["t",40,786,"Helvetica-Oblique",8.5,"Behindertensport* Boxen *Einrad-Sport *Seniorensport *Kegeln *"],["t",40,775,"Helvetica-Oblique",8.5,"Leichtathletik/Allg. Sportgruppe * Schach *Wandern *(m/w/d)"],["i",503,768,52,59.3],["gc",0.333],["t",40,735,"Times-Bold",13,"Aufnahmeantrag"],["gc",0.0],["t",40,712,"Times-Roman",11,"Hiermit beantrage ich ab"],["f","ab",155.054,708,80,11],["l",155.05,708,235.05,708,0.8],["t",243.05,712,"Times-Roman",11,"meine Aufnahme in die Abteilung"],["f","abt",40,688,515,11],["l",40,688,555,688,0.8],["t",40,672,"Times-Roman",11,"des SV Fortschritt Oschatz/Sa. e.V."],["t",40,645,"Times-Roman",11,"Persönliche Angaben (bitte in "],["t",173.81,645,"Times-Bold",11,"DRUCKSCHRIFT"],["t",263.04,645,"Times-Roman",11," ausfüllen)"],["f","name",40,585,160,11],["l",40,585,200,585,0.8],["t",108.66,573,"Times-Roman",9.5,"Name"],["f","vorname",210,585,160,11],["l",210,585,370,585,0.8],["t",272.33,573,"Times-Roman",9.5,"Vorname"],["f","gebdat",380,585,90,11],["l",380,585,470,585,0.8],["f","geschl",478,585,77,11],["l",478,585,555,585,0.8],["t",400.48,573,"Times-Roman",9.5,"Geburtsdatum / Geschlecht(m/w/d)"],["f","gebort",40,530,80,11],["l",40,530,120,530,0.8],["t",63.38,518,"Times-Roman",9.5,"Geb. Ort"],["f","plz",130,530,110,11],["l",130,530,240,530,0.8],["t",167.85,518,"Times-Roman",9.5,"PLZ, Ort"],["f","str",250,530,150,11],["l",250,530,400,530,0.8],["t",284.9,518,"Times-Roman",9.5,"Straße, Hausnummer"],["f","tel",410,530,145,11],["l",410,530,555,530,0.8],["t",467.73,518,"Times-Roman",9.5,"Telefon"],["f","beruf",40,475,130,11],["l",40,475,170,475,0.8],["t",94.18,463,"Times-Roman",9.5,"Beruf"],["f","nat",180,475,160,11],["l",180,475,340,475,0.8],["t",198.78,463,"Times-Roman",9.5,"Staatsangehörigkeit/Nationalität"],["f","mail",350,475,205,11],["l",350,475,555,475,0.8],["t",439.04,463,"Times-Roman",9.5,"E-Mail"],["t",40,445,"Times-Bold",9.5,"Freiwillige Angabe bei Kindern:"],["t",40,433,"Times-Roman",9.5,"Beruf / Tätigkeit der Eltern"],["f","beruf_eltern",200,425,355,11],["l",200,425,555,425,0.8],["t",40,390,"Times-Bold",10.5,"Anerkennung der Regularien des Vereins:"],["t",40,377,"Times-Roman",10.5,"Mit der Aufnahme in den Verein erhalte ich Kenntnis und erkenne ausdrücklich:"],["t",54,364,"Times-Roman",10.5,"•  die Satzung des Vereins, sowie deren Ordnungen und die jeweils gültigen"],["t",64,352,"Times-Roman",10.5,"Beitragssätze an."],["t",40,332,"Times-Bold",10.5,"Datenschutz"],["t",40,320,"Times-Roman",10.5,"Mit der Speicherung, Übermittlung und Verarbeitung meiner personenbezogenen Daten für Vereinszwecke gemäß den"],["t",40,307.5,"Times-Roman",10.5,"Bestimmungen des Bundesdatenschutzgesetzes (BDSG) bin ich einverstanden. Ich habe jederzeit die Möglichkeit, vom"],["t",40,295.0,"Times-Roman",10.5,"Verein Auskunft über diese Daten von mir zu erhalten. Meine Daten werden nach meinem Austritt aus dem Verein"],["t",40,282.5,"Times-Roman",10.5,"gelöscht."],["f","ort1",40,232,200,11],["l",40,232,240,232,0.8],["t",40,220,"Times-Roman",10,"Ort, Datum"],["l",270,232,555,232,0.8],["t",270,220,"Times-Roman",10,"Unterschrift"],["t",40,192,"Times-Bold",10.5,"Zustimmungserklärung zur Veröffentlichung von Fotos auf unserer Website im Internet"],["t",40,180,"Times-Roman",10.5,"Hiermit erkläre ich mich damit einverstanden, dass zur Außendarstellung unserer Vereinsarbeit, Fotos gemäß Anlage von"],["t",40,167.5,"Times-Roman",10.5,"mir / unserem Kind auf der Internetseite vom SV Fortschritt Oschatz/Sa. sowie der regionalen Presse veröffentlicht"],["t",40,155.0,"Times-Roman",10.5,"werden."],["t",40,142.5,"Times-Roman",10.5,"Anlage:"],["l",40,141.0,73.24,141.0,0.8],["t",73.24,142.5,"Times-Roman",10.5," Mir ist bekannt, dass ich für die Veröffentlichung kein Entgelt erhalte."],["t",537,142.5,"Times-Roman",10.5,"b.w."],["t",40,95,"Helvetica",7.5,"Vorsitzender"],["t",40,86,"Helvetica",7.5,"Bernd Schmidt"],["t",40,77,"Helvetica",7.5,""],["t",40,68,"Helvetica",7.5,"00 6139"],["t",215,95,"Helvetica",7.5,"Naundorfer Str10 A"],["t",215,86,"Helvetica",7.5,"04758 Oschatz"],["t",215,77,"Helvetica",7.5,"Tel. 03435/92 95 65"],["t",215,68,"Helvetica",7.5,""],["t",215,59,"Helvetica",7.5,"vorstand@fortschritt-oschatz.org"],["t",215,50,"Helvetica",7.5,"www.fortschritt-oschatz.org"],["t",215,41,"Helvetica",7.5,"Steuernummer:239/141/03037"],["t",405,95,"Helvetica",7.5,"Bankverbindung:"],["t",405,86,"Helvetica",7.5,"Sparkasse Leipzig"],["t",405,77,"Helvetica",7.5,"IBAN: DE 35: 8605 5592 2200"],["t",405,68,"Helvetica",7.5,""],["t",405,59,"Helvetica",7.5,"SWIFT: WELADE8LXXX"],["s","Unterschrift",270,232,285,36]],[["t",40,800,"Helvetica-BoldOblique",20,"SV „Fortschritt“ Oschatz /Sachsen e.V."],["t",40,786,"Helvetica-Oblique",8.5,"Behindertensport* Boxen *Einrad-Sport *Seniorensport *Kegeln *"],["t",40,775,"Helvetica-Oblique",8.5,"Leichtathletik/Allg. Sportgruppe * Schach *Wandern *(m/w/d)"],["i",503,768,52,59.3],["t",40,761,"Times-Roman",10.5,"Die Zustimmung ist unbefristet erteilt. Die Zustimmung gilt auch für die Zeit nach dem Ende der"],["t",40,748.5,"Times-Roman",10.5,"Mitgliedschaft. Der Verein verpflichtet sich zum sorgsamen Umgang mit dem Bildrecht und einer"],["t",40,736.0,"Times-Roman",10.5,"verantwortungsvollen Bildauswahl."],["f","ort2",40,670,200,11],["l",40,670,240,670,0.8],["t",40,658,"Times-Roman",10,"Ort, Datum"],["l",270,670,555,670,0.8],["t",270,658,"Times-Roman",10,"Unterschrift des Mitgliedes bzw. der Erziehungsberechtigten"],["t",182.45,622,"Times-Bold",11,"Nur bei Kinder und Jugendlichen unter 18 Jahre"],["l",182.45,620,412.55,620,0.8],["t",40,603,"Times-Roman",10.5,"Bei Jugendlichen unter 18 Jahren ist die Zustimmung beider gesetzlichen Erziehungsberechtigten (im Ausnahmefall eines"],["t",40,590.5,"Times-Roman",10.5,"Erziehungsberechtigten) erforderlich. Hiermit erklären wir (ich), dass wir (ich) gegen eine Beteiligung meiner Tochter /"],["t",40,578.0,"Times-Roman",10.5,"meines Sohnes innerhalb des SV „Fortschritt“ Oschatz / Sa. e.V. nichts einzuwenden habe."],["l",40,510,280,510,0.8],["t",40,498,"Times-Roman",10,"Unterschrift des Erziehungsberechtigten"],["l",300,510,555,510,0.8],["t",300,498,"Times-Roman",10,"Unterschrift des Erziehungsberechtigten"],["t",40,462,"Times-Roman",10.5,"Alleiniges Erziehungsrecht bitte"],["t",40,450,"Times-Roman",10.5,"ankreuzen"],["l",40,460.5,175.31,460.5,0.8],["l",40,448.5,83.14,448.5,0.8],["k","alleinig",225,445,24],["t",40,410,"Times-Bold",11,"Lastschrifteinzugsverfahren"],["k","lastschr",190,400,24],["t",300,410,"Times-Bold",11,"halbjährl."],["k","halb",355,400,24],["t",410,410,"Times-Bold",11,"jährlich"],["k","jahr",455,400,24],["t",40,385,"Times-Roman",10.5,"Ermächtigung zur Beitragserhebung durch Lastschrift."],["t",40,373,"Times-Roman",10.5,"Hiermit ermächtige ich den SV Fortschritt Oschatz/Sa. e.V. widerruflich, meinen Mitgliedsbeitrag und die sonstigen"],["t",40,360.5,"Times-Roman",10.5,"Beiträge und Gebühren laut Beitragsordnung bei Fälligkeit von folgendem Konto durch Lastschrift einzuziehen:"],["t",40,324,"Times-Roman",11,"IBAN:"],["f","iban",75,320,320,11],["l",75,320,395,320,0.8],["t",40,298,"Times-Roman",11,"Bank:"],["f","bank",75,294,260,11],["l",75,294,335,294,0.8],["f","kontoinhaber",40,255,515,11],["l",40,255,555,255,0.8],["t",40,243,"Times-Roman",10.5,"Name, Vorname des Kontoinhabers (ggf. Anschrift, wenn abweichend von den obigen"],["t",40,231,"Times-Roman",10.5,"Angaben.)"],["f","ort3",40,170,200,11],["l",40,170,240,170,0.8],["t",40,158,"Times-Roman",10,"Ort, Datum"],["l",270,170,555,170,0.8],["t",270,158,"Times-Roman",10,"Unterschrift"],["t",40,95,"Helvetica",7.5,"Vorsitzender"],["t",40,86,"Helvetica",7.5,"Bernd Schmidt"],["t",40,77,"Helvetica",7.5,""],["t",40,68,"Helvetica",7.5,"00 6139"],["t",215,95,"Helvetica",7.5,"Naundorfer Str10 A"],["t",215,86,"Helvetica",7.5,"04758 Oschatz"],["t",215,77,"Helvetica",7.5,"Tel. 03435/92 95 65"],["t",215,68,"Helvetica",7.5,""],["t",215,59,"Helvetica",7.5,"vorstand@fortschritt-oschatz.org"],["t",215,50,"Helvetica",7.5,"www.fortschritt-oschatz.org"],["t",215,41,"Helvetica",7.5,"Steuernummer:239/141/03037"],["t",405,95,"Helvetica",7.5,"Bankverbindung:"],["t",405,86,"Helvetica",7.5,"Sparkasse Leipzig"],["t",405,77,"Helvetica",7.5,"IBAN: DE 35: 8605 5592 2200"],["t",405,68,"Helvetica",7.5,""],["t",405,59,"Helvetica",7.5,"SWIFT: WELADE8LXXX"],["s","Unterschrift Mitglied",270,670,285,36],["s","Erziehungsberechtigte/r 1",40,510,240,36],["s","Erziehungsberechtigte/r 2",300,510,255,36],["s","Unterschrift Kontoinhaber",270,170,285,36]]],"probe":[[["t",40,800,"Helvetica-BoldOblique",20,"SV „Fortschritt“ Oschatz /Sachsen e.V."],["t",40,786,"Helvetica-Oblique",8.5,"Behindertensport* Boxen *Einrad-Sport *Seniorensport *Kegeln *"],["t",40,775,"Helvetica-Oblique",8.5,"Leichtathletik/Allg. Sportgruppe * Schach *Wandern *(m/w/d)"],["i",503,768,52,59.3],["t",40,735,"Times-Bold",14,"Anmeldung zum Probetraining (Boxen)"],["t",40,716,"Times-Roman",10.5,"Insgesamt sind 3 Probetrainings möglich, bevor du dich für das Boxtraining entscheidest. Bitte in DRUCKSCHRIFT"],["t",40,703.5,"Times-Roman",10.5,"ausfüllen."],["t",40,686,"Times-Bold",11,"Probetraining Nr.:"],["a",[[170,690],[230,690],[290,690]],20],["t",40,640,"Times-Roman",11,"Gewünschter Termin für das erste Probetraining:"],["f","p_termin",295,636,100,11],["l",295,636,395,636,0.8],["f","p_name",40,585,160,11],["l",40,585,200,585,0.8],["t",108.66,573,"Times-Roman",9.5,"Name"],["f","p_vorname",210,585,160,11],["l",210,585,370,585,0.8],["t",272.33,573,"Times-Roman",9.5,"Vorname"],["f","p_gebdat",380,585,90,11],["l",380,585,470,585,0.8],["f","p_geschl",478,585,77,11],["l",478,585,555,585,0.8],["t",400.48,573,"Times-Roman",9.5,"Geburtsdatum / Geschlecht(m/w/d)"],["f","p_plz",40,530,200,11],["l",40,530,240,530,0.8],["t",122.85,518,"Times-Roman",9.5,"PLZ, Ort"],["f","p_str",250,530,305,11],["l",250,530,555,530,0.8],["t",362.4,518,"Times-Roman",9.5,"Straße, Hausnummer"],["f","p_tel",40,475,200,11],["l",40,475,240,475,0.8],["t",125.23,463,"Times-Roman",9.5,"Telefon"],["f","p_mail",250,475,305,11],["l",250,475,555,475,0.8],["t",389.04,463,"Times-Roman",9.5,"E-Mail"],["f","p_erf",40,420,515,11],["l",40,420,555,420,0.8],["t",181.8,408,"Times-Roman",9.5,"Bisherige Erfahrung (Boxen / Kampfsport / Sport allgemein)"],["f","p_gesund",40,365,515,11],["l",40,365,555,365,0.8],["t",175.61,353,"Times-Roman",9.5,"Gesundheitliche Hinweise für das Training (freiwillige Angabe)"],["f","p_bem",40,310,515,11],["l",40,310,555,310,0.8],["t",270.85,298,"Times-Roman",9.5,"Bemerkungen"],["t",40,262,"Times-Bold",10.5,"Nur bei Kindern und Jugendlichen unter 18 Jahre:"],["t",40,249,"Times-Roman",10.5,"Mit der Teilnahme am Probetraining bin ich einverstanden."],["f","p_eltern",40,222,515,11],["l",40,222,555,222,0.8],["t",212.55,210,"Times-Roman",9.5,"Name, Vorname des Erziehungsberechtigten"],["f","p_ort",40,150,200,11],["l",40,150,240,150,0.8],["t",40,138,"Times-Roman",10,"Ort, Datum"],["l",270,150,555,150,0.8],["t",270,138,"Times-Roman",9,"Unterschrift (bei unter 18 Jahren: Erziehungsberechtigte/r)"],["t",40,95,"Helvetica",7.5,"Vorsitzender"],["t",40,86,"Helvetica",7.5,"Bernd Schmidt"],["t",40,77,"Helvetica",7.5,""],["t",40,68,"Helvetica",7.5,"00 6139"],["t",215,95,"Helvetica",7.5,"Naundorfer Str10 A"],["t",215,86,"Helvetica",7.5,"04758 Oschatz"],["t",215,77,"Helvetica",7.5,"Tel. 03435/92 95 65"],["t",215,68,"Helvetica",7.5,""],["t",215,59,"Helvetica",7.5,"vorstand@fortschritt-oschatz.org"],["t",215,50,"Helvetica",7.5,"www.fortschritt-oschatz.org"],["t",215,41,"Helvetica",7.5,"Steuernummer:239/141/03037"],["t",405,95,"Helvetica",7.5,"Bankverbindung:"],["t",405,86,"Helvetica",7.5,"Sparkasse Leipzig"],["t",405,77,"Helvetica",7.5,"IBAN: DE 35: 8605 5592 2200"],["t",405,68,"Helvetica",7.5,""],["t",405,59,"Helvetica",7.5,"SWIFT: WELADE8LXXX"],["s","Unterschrift Probetraining",270,150,285,36]]]};
+  function enc(s){
+    var m={0x201E:0x84,0x201C:0x93,0x201D:0x94,0x2013:0x96,0x2014:0x97,0x20AC:0x80,0x2022:0x95,0x2019:0x92,0x2018:0x91,0x2026:0x85};
+    var o='';
+    for(var i=0;i<s.length;i++){
+      var c=s.charCodeAt(i);
+      if(m[c])c=m[c];else if(c>255)c=63;
+      var ch=String.fromCharCode(c);
+      if(ch==='\\'||ch==='('||ch===')')o+='\\';
+      o+=ch;
+    }
+    return o;
+  }
+  function n(x){return Number(x).toFixed(2)}
+  function b64bytes(b){var bin=atob(b),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a}
+  function jpgSize(b){
+    var i=2;
+    while(i<b.length){
+      if(b[i]!==0xFF){i++;continue}
+      var m=b[i+1];
+      if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return {h:(b[i+5]<<8)|b[i+6],w:(b[i+7]<<8)|b[i+8]};
+      i+=2+((b[i+2]<<8)|b[i+3]);
+    }
+    return null;
+  }
+  var mctx=document.createElement('canvas').getContext('2d');
+  function val(id){var e=document.getElementById(id);return e?fmt((e.value||'').trim()):''}
+  function sigImg(view,key){
+    var box=document.querySelector('#'+view+' .sig[data-sig="'+key+'"]');
+    if(!box||!box.dataset.signed)return null;
+    var c=box.querySelector('canvas');
+    if(!c||!c.width||!c.height)return null;
+    var t=document.createElement('canvas');t.width=c.width;t.height=c.height;
+    var x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,0);
+    var bytes=b64bytes(t.toDataURL('image/jpeg',0.92).split(',')[1]),sz=jpgSize(bytes);
+    return sz?{bytes:bytes,w:sz.w,h:sz.h}:null;
+  }
+  function renderPage(view,ops,logo){
+    var F={'Helvetica':'F1','Helvetica-Bold':'F2','Helvetica-Oblique':'F3','Helvetica-BoldOblique':'F4','Times-Roman':'F5','Times-Bold':'F6'};
+    var o=['0 g 0 G 1 w'],imgs=[];
+    function img(im,x,y,w,h){imgs.push(im);o.push('q '+n(w)+' 0 0 '+n(h)+' '+n(x)+' '+n(y)+' cm /Im'+(imgs.length-1)+' Do Q')}
+    ops.forEach(function(op){
+      var t=op[0];
+      if(t==='t')o.push('BT /'+F[op[3]]+' '+n(op[4])+' Tf '+n(op[1])+' '+n(op[2])+' Td ('+enc(op[5])+') Tj ET');
+      else if(t==='gc')o.push(n(op[1])+' g');
+      else if(t==='l')o.push(n(op[5])+' w '+n(op[1])+' '+n(op[2])+' m '+n(op[3])+' '+n(op[4])+' l S');
+      else if(t==='f'){
+        var v=val(op[1]);
+        if(v){
+          var sz=op[5];
+          mctx.font=sz+'px Helvetica, Arial, sans-serif';
+          while(mctx.measureText(v).width>op[4]-4&&sz>6){sz-=.5;mctx.font=sz+'px Helvetica, Arial, sans-serif'}
+          o.push('BT /F1 '+n(sz)+' Tf '+n(op[2]+2)+' '+n(op[3]+4.5)+' Td ('+enc(v)+') Tj ET');
+        }
+      }
+      else if(t==='k'){
+        var s=op[4];
+        o.push('2 w '+n(op[2])+' '+n(op[3])+' '+n(s)+' '+n(s)+' re S');
+        var e=document.getElementById(op[1]);
+        if(e&&e.checked){
+          var a=op[2]+5,b=op[3]+5,c=op[2]+s-5,d=op[3]+s-5;
+          o.push('2.5 w '+n(a)+' '+n(b)+' m '+n(c)+' '+n(d)+' l S '+n(a)+' '+n(d)+' m '+n(c)+' '+n(b)+' l S');
+        }
+      }
+      else if(t==='s'){
+        var im=sigImg(view,op[1]);
+        if(im){
+          var bw=op[4]-4,bh=op[5]-2,sc=Math.min(bw/im.w,bh/im.h);
+          img(im,op[2]+4,op[3]+2,im.w*sc,im.h*sc);
+        }
+      }
+      else if(t==='i')img(logo,op[1],op[2],op[3],op[4]);
+      else if(t==='a'){
+        var cols=[[.18,.70,.27],[.96,.77,.09],[.88,.19,.19]],btn=document.querySelectorAll('#'+view+' .ampel button'),k=.5523,r=op[2];
+        op[1].forEach(function(cp,i){
+          var cx=cp[0],cy=cp[1],on=btn[i]&&btn[i].classList.contains('on'),d=r*k;
+          o.push('3 w 0.4 G '+(on?cols[i].join(' ')+' rg ':'1 g ')+n(cx+r)+' '+n(cy)+' m '+
+            n(cx+r)+' '+n(cy+d)+' '+n(cx+d)+' '+n(cy+r)+' '+n(cx)+' '+n(cy+r)+' c '+
+            n(cx-d)+' '+n(cy+r)+' '+n(cx-r)+' '+n(cy+d)+' '+n(cx-r)+' '+n(cy)+' c '+
+            n(cx-r)+' '+n(cy-d)+' '+n(cx-d)+' '+n(cy-r)+' '+n(cx)+' '+n(cy-r)+' c '+
+            n(cx+d)+' '+n(cy-r)+' '+n(cx+r)+' '+n(cy-d)+' '+n(cx+r)+' '+n(cy)+' c B 0 g 0 G');
+          o.push('BT /F2 22 Tf '+(on&&i===1?'0 g ':on?'1 g ':'0.2 g ')+n(cx-6.2)+' '+n(cy-7.5)+' Td ('+(i+1)+') Tj ET 0 g');
+        });
+      }
+    });
+    return {content:o.join('\n'),imgs:imgs};
+  }
+  function assemble(pages){
+    var objs=[null,null],cache=new Map();
+    function add(body){objs.push(body);return objs.length}
+    var fonts=['Helvetica','Helvetica-Bold','Helvetica-Oblique','Helvetica-BoldOblique','Times-Roman','Times-Bold'];
+    fonts.forEach(function(f){add(['<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>'])});
+    var kids=[];
+    pages.forEach(function(pg){
+      var xo=[];
+      pg.imgs.forEach(function(im,i){
+        var num=cache.get(im.bytes);
+        if(!num){
+          num=add(['<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>\nstream\n',im.bytes,'\nendstream']);
+          cache.set(im.bytes,num);
+        }
+        xo.push('/Im'+i+' '+num+' 0 R');
+      });
+      var cn=add(['<< /Length '+pg.content.length+' >>\nstream\n',pg.content,'\nendstream']);
+      var res='<< /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R >> /XObject << '+xo.join(' ')+' >> >>';
+      kids.push(add(['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources '+res+' /Contents '+cn+' 0 R >>']));
+    });
+    objs[0]=['<< /Type /Catalog /Pages 2 0 R >>'];
+    objs[1]=['<< /Type /Pages /Count '+kids.length+' /Kids ['+kids.map(function(k){return k+' 0 R'}).join(' ')+'] >>'];
+    var parts=[],len=0,offs=[];
+    function put(x){
+      if(typeof x==='string'){var b=new Uint8Array(x.length);for(var i=0;i<x.length;i++)b[i]=x.charCodeAt(i)&255;x=b}
+      parts.push(x);len+=x.length;
+    }
+    put('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+    objs.forEach(function(body,i){
+      offs.push(len);put((i+1)+' 0 obj\n');body.forEach(put);put('\nendobj\n');
+    });
+    var xr=len;
+    put('xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n');
+    offs.forEach(function(o){put(('0000000000'+o).slice(-10)+' 00000 n \n')});
+    put('trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n');
+    return new Blob(parts,{type:'application/pdf'});
+  }
+  async function makePdf(view){
+    var lb=b64bytes(document.querySelector('img.crest:not([data-logo])').src.split(',')[1]),ls=jpgSize(lb);
+    var logo={bytes:lb,w:ls.w,h:ls.h};
+    var list=view==='v-antrag'?OPS.antrag:OPS.probe;
+    return assemble(list.map(function(ops){return renderPage(view,ops,logo)}));
+  }
+
+  // ---- PDF im Hintergrund vorbereiten, sobald unterschrieben wurde ----
+  var cache={};
+  function cur(){return document.querySelector('.view:not([hidden])')}
+  function btnOf(view){return document.querySelector('#'+view+' .wa')}
+  function signedIn(view){var v=document.getElementById(view);return !!(v&&v.querySelector('.sig[data-signed]'))}
+  function build(view){
+    var c=cache[view]||(cache[view]={});
+    if(c.building)return c.promise;
+    c.building=true;c.dirty=false;c.error=false;
+    c.promise=(async function(){
+      var blob=await Promise.race([makePdf(view),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},30000)})]);
+      var b=btnOf(view);
+      var nm=((document.getElementById(b.dataset.nm)||{}).value||'').trim().replace(/[^A-Za-z0-9ÄÖÜäöüß_-]+/g,'_');
+      c.fname=b.dataset.file+(nm?'_'+nm:'')+'.pdf';
+      c.blob=blob;
+      try{c.file=new File([blob],c.fname,{type:'application/pdf'})}catch(e){c.file=null}
+      return c;
+    })().then(function(r){c.building=false;updFab();if(c.dirty)later(view);return r},
+              function(e){c.building=false;c.error=true;updFab();throw e});
+    updFab();
+    return c.promise;
+  }
+  function later(view){
+    var c=cache[view]||(cache[view]={});
+    clearTimeout(c.t);
+    c.t=setTimeout(function(){
+      if(!signedIn(view))return;
+      if(c.building){c.dirty=true;return}
+      build(view).catch(function(){});
+    },1500);
+  }
+  function markDirty(view){
+    if(!view)return;
+    var c=cache[view]||(cache[view]={});
+    c.dirty=true;updFab();later(view);
+  }
+  async function fresh(view){
+    var c=cache[view]||(cache[view]={});
+    clearTimeout(c.t);
+    while(c.building){try{await c.promise}catch(e){}}
+    if(!c.file||c.dirty)await build(view);
+    return c;
+  }
+  ['input'].forEach(function(n){
+    document.addEventListener(n,function(e){var v=e.target.closest&&e.target.closest('.view');if(v)markDirty(v.id)});
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('.ampel button');
+    if(a){var v=a.closest('.view');if(v)markDirty(v.id)}
+  });
+  window.addEventListener('sigchange',function(){var v=cur();if(v)markDirty(v.id)});
+
+  // ---- Senden ----
+  function textMsg(view){
+    var b=btnOf(view);
+    var u='https://wa.me/'+TRAINER+'?text='+encodeURIComponent(build_text(view,b.dataset.title,b.dataset.bank));
+    var w=window.open(u,'_blank');
+    if(!w)location.href=u;
+  }
+  function dialog(view,c){
+    var b=btnOf(view),closeB=mk('Schließen','',closeBox);
+    var can=!!(c.file&&navigator.canShare&&navigator.canShare({files:[c.file]}));
+    var btns=[];
+    if(can)btns.push(mk('PDF per WhatsApp teilen','pri',async function(){try{await navigator.share({files:[c.file],title:b.dataset.title})}catch(e){}}));
+    btns.push(mk('PDF speichern','',function(){
+      var a=document.createElement('a');a.href=URL.createObjectURL(c.blob);a.download=c.fname;
+      document.body.appendChild(a);a.click();a.remove();
+    }));
+    btns.push(mk('WhatsApp-Chat mit dem Trainer öffnen','',function(){textMsg(view)}));
+    btns.push(closeB);
+    show('PDF ist fertig',can
+      ?'Tippe auf „PDF per WhatsApp teilen“, wähle WhatsApp und dann den Trainer (+49 173 8885894) aus. Bei einer Datei lässt sich die Nummer leider nicht vorwählen.'
+      :'Dein Gerät kann das PDF nicht direkt teilen. Speichere das PDF und öffne den WhatsApp-Chat mit dem Trainer (+49 173 8885894). Dort hängst du die Datei mit der Büroklammer an.',btns);
+  }
+  async function send(view){
+    var b=btnOf(view),c=cache[view]||{};
+    if(c.file&&!c.dirty&&!c.building&&navigator.canShare&&navigator.canShare({files:[c.file]})){
+      try{await navigator.share({files:[c.file],title:b.dataset.title});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    var fail='Das PDF konnte nicht erstellt werden . Du kannst die Angaben stattdessen als Textnachricht an den Trainer senden oder das Formular drucken.';
+    var closeB=mk('Schließen','',closeBox);
+    show('Einen Moment …','Das PDF wird erstellt.',[]);
+    try{c=await fresh(view)}catch(e){show('PDF nicht möglich',fail+' ['+((e&&e.message)||e)+']',[mk('WhatsApp-Chat mit dem Trainer öffnen','',function(){textMsg(view)}),closeB]);return}
+    dialog(view,c);
+  }
+  document.querySelectorAll('.wa').forEach(function(b){b.addEventListener('click',function(){send(b.dataset.wa)})});
+  var fab=mk('Formular per WhatsApp senden','fab',function(){var v=cur();if(v)send(v.id)});
+  fab.hidden=true;fab.setAttribute('aria-label','Ausgefülltes Formular per WhatsApp senden');
+  document.body.appendChild(fab);
+  function updFab(){
+    var v=cur(),id=v&&v.id;
+    var signed=!!(v&&v.querySelector('.sig[data-signed]'));
+    fab.hidden=!signed;
+    if(!signed)return;
+    var c=cache[id]||{};
+    fab.textContent=(!c.error&&(c.building||c.dirty||!c.file))?'PDF wird erstellt …':'Formular per WhatsApp senden';
+  }
+  window.addEventListener('sigchange',updFab);
+  window.addEventListener('hashchange',function(){setTimeout(updFab,60)});
+})();
+
+(function(){
+  var map={aufnahmeantrag:'v-antrag',probetraining:'v-probe'};
+  function route(){
+    var id=map[location.hash.slice(1)]||'v-home';
+    document.querySelectorAll('.view').forEach(function(v){v.hidden=(v.id!==id)});
+    window.scrollTo(0,0);
+    setTimeout(function(){window.dispatchEvent(new Event('resize'))},30);
+  }
+  window.addEventListener('hashchange',route);route();
 })();
 </script>
 </body>
