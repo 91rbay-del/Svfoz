@@ -155,9 +155,21 @@ input:focus,select:focus{background:transparent}
   <p class="contact">Fragen? Tel. 03435/92 95 65 · vorstand@fortschritt-oschatz.org</p>
 </main>
 <div id="v-antrag" class="view" hidden>
-<div class="bar"><a class="back" href="#">← Startseite</a><span>Formular ausfüllen, unterschreiben (mit Finger oder Maus) und danach drucken.</span><button type="button" id="pb">Drucken / Als PDF speichern</button><button type="button" class="wa" data-wa="v-antrag" data-title="Aufnahmeantrag SV Fortschritt Oschatz" data-bank="1" data-nm="name" data-file="Aufnahmeantrag_SV_Fortschritt">PDF per WhatsApp senden</button></div>
+<div class="bar"><a class="back" href="#">← Startseite</a><span>Formular ausfüllen, unterschreiben, danach drucken oder als PDF an den Trainer versenden.</span><button type="button" id="pb">Drucken / Als PDF speichern</button><button type="button" class="wa" data-wa="v-antrag" data-title="Aufnahmeantrag SV Fortschritt Oschatz" data-bank="1" data-nm="name" data-file="Aufnahmeantrag_SV_Fortschritt">PDF per WhatsApp senden</button></div>
 <div class="hint" id="hint" hidden>Öffnet sich kein Druckdialog? Öffne die Seite direkt im Browser (nicht eingebettet in eine andere Seite) und drücke Strg+P (Mac: Cmd+P) oder wähle im Browser-Menü „Drucken“ und dann „Als PDF speichern“.</div>
-<div class="agepill" id="agepill-antrag" hidden><span>Altersgruppe: <b id="agepill-antrag-txt">–</b></span><div class="agepill-grp" role="group" aria-label="Altersgruppe wechseln"><button type="button" class="qage" data-set-age="u14">Kind (bis 14 J.)</button><button type="button" class="qage" data-set-age="u18">Jugendliche/r (14–17 J.)</button><button type="button" class="qage" data-set-age="erw">Erwachsene (ab 18 J.)</button></div></div>
+<div class="agepill" id="agepill-antrag">
+  <div style="width:100%;margin-bottom:6px;font-size:14px;line-height:1.45">
+    <strong>Hinweis:</strong> Formular ausfüllen, unterschreiben, danach drucken oder als PDF an den Trainer versenden.<br>
+    <strong>Bitte wählen Sie zuerst die Altersgruppe aus</strong> – erst dann klappt das passende Anmeldeformular zum Ausfüllen auf:
+  </div>
+  <span>Altersgruppe: <b id="agepill-antrag-txt">Bitte auswählen</b></span>
+  <div class="agepill-grp" role="group" aria-label="Altersgruppe wählen">
+    <button type="button" class="qage" data-set-age="u14">Kind (bis 14 J.)</button>
+    <button type="button" class="qage" data-set-age="u18">Jugendliche/r (14–17 J.)</button>
+    <button type="button" class="qage" data-set-age="erw">Erwachsene (ab 18 J.)</button>
+  </div>
+</div>
+<div id="form-wrap-antrag" hidden>
 <div class="fees" id="fees-box"><h2>Mitgliedsbeiträge</h2><dl>
 <dt data-fee-cat="u14">Kinder bis 14 Jahre</dt><dd data-fee-cat="u14">72,00 € / Jahr</dd>
 <dt data-fee-cat="u18">Jugendliche bis 18 Jahre</dt><dd data-fee-cat="u18">84,00 € / Jahr</dd>
@@ -280,12 +292,24 @@ input:focus,select:focus{background:transparent}
     <div>Bankverbindung:<br>Sparkasse Leipzig<br>IBAN: DE35 8605 5592 2200<br><br>SWIFT: WELADE8LXXX</div>
   </div>
 </section>
-
+</div>
 </div>
 <div id="v-probe" class="view" hidden>
-<div class="bar"><a class="back" href="#">← Startseite</a><span>Formular ausfüllen und danach drucken.</span><button type="button" onclick="try{window.print()}catch(e){}document.getElementById('hint2').hidden=false">Drucken / Als PDF speichern</button><button type="button" class="wa" data-wa="v-probe" data-title="Anmeldung Probetraining SV Fortschritt Oschatz (Boxen)" data-nm="p_name" data-file="Probetraining_Anmeldung_SV_Fortschritt">PDF per WhatsApp senden</button></div>
+<div class="bar"><a class="back" href="#">← Startseite</a><span>Formular ausfüllen, unterschreiben, danach drucken oder als PDF an den Trainer versenden.</span><button type="button" onclick="try{window.print()}catch(e){}document.getElementById('hint2').hidden=false">Drucken / Als PDF speichern</button><button type="button" class="wa" data-wa="v-probe" data-title="Anmeldung Probetraining SV Fortschritt Oschatz (Boxen)" data-nm="p_name" data-file="Probetraining_Anmeldung_SV_Fortschritt">PDF per WhatsApp senden</button></div>
 <div class="hint" id="hint2" hidden>Öffnet sich kein Druckdialog? Öffne die Seite direkt im Browser (nicht eingebettet in eine andere Seite) und drücke Strg+P (Mac: Cmd+P) oder wähle im Browser-Menü „Drucken“ und dann „Als PDF speichern“.</div>
-<div class="agepill" id="agepill-probe" hidden><span>Altersgruppe: <b id="agepill-probe-txt">–</b></span><div class="agepill-grp" role="group" aria-label="Altersgruppe wechseln"><button type="button" class="qage" data-set-age="u14">Kind (bis 14 J.)</button><button type="button" class="qage" data-set-age="u18">Jugendliche/r (14–17 J.)</button><button type="button" class="qage" data-set-age="erw">Erwachsene (ab 18 J.)</button></div></div>
+<div class="agepill" id="agepill-probe">
+  <div style="width:100%;margin-bottom:6px;font-size:14px;line-height:1.45">
+    <strong>Hinweis:</strong> Formular ausfüllen, unterschreiben, danach drucken oder als PDF an den Trainer versenden.<br>
+    <strong>Bitte wählen Sie zuerst die Altersgruppe aus</strong> – erst dann klappt das passende Anmeldeformular zum Ausfüllen auf:
+  </div>
+  <span>Altersgruppe: <b id="agepill-probe-txt">Bitte auswählen</b></span>
+  <div class="agepill-grp" role="group" aria-label="Altersgruppe wählen">
+    <button type="button" class="qage" data-set-age="u14">Kind (bis 14 J.)</button>
+    <button type="button" class="qage" data-set-age="u18">Jugendliche/r (14–17 J.)</button>
+    <button type="button" class="qage" data-set-age="erw">Erwachsene (ab 18 J.)</button>
+  </div>
+</div>
+<div id="form-wrap-probe" hidden>
 <section class="page">
   <div class="head">
     <div>
@@ -322,6 +346,7 @@ input:focus,select:focus{background:transparent}
     <div>Bankverbindung:<br>Sparkasse Leipzig<br>IBAN: DE35 8605 5592 2200<br><br>SWIFT: WELADE8LXXX</div>
   </div>
 </section>
+</div>
 </div>
 <script>
 (function(){
@@ -746,6 +771,11 @@ input:focus,select:focus{background:transparent}
     if(labProbeSig)labProbeSig.textContent=isMinor?'Unterschrift des Erziehungsberechtigten':'Unterschrift';
     if(pillP&&pillPTxt){pillP.hidden=false;pillPTxt.textContent=shortLabels[mode]||mode}
 
+    var wrapA=document.getElementById('form-wrap-antrag');
+    var wrapP=document.getElementById('form-wrap-probe');
+    if(wrapA)wrapA.hidden=false;
+    if(wrapP)wrapP.hidden=false;
+
     // Trigger resize & PDF cache invalidation
     window.dispatchEvent(new Event('resize'));
     window.dispatchEvent(new Event('sigchange'));
@@ -800,11 +830,7 @@ input:focus,select:focus{background:transparent}
     var id=map[location.hash.slice(1)]||'v-home';
     document.querySelectorAll('.view').forEach(function(v){v.hidden=(v.id!==id)});
     window.scrollTo(0,0);
-    if(id==='v-home'){
-      gate.hidden=true;
-    }else if(!ageMode){
-      gate.hidden=false;
-    }
+    if(gate)gate.hidden=true;
     setTimeout(function(){window.dispatchEvent(new Event('resize'))},30);
   }
   window.addEventListener('hashchange',route);route();
